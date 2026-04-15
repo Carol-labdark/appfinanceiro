@@ -3,9 +3,10 @@
 import { User } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
-import { TrendingUp, LogOut, Menu, X } from 'lucide-react'
+import { TrendingUp, LogOut, Menu, X, Sun, Moon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
+import { useTheme } from 'next-themes'
 
 interface NavbarProps {
   user: User
@@ -14,6 +15,7 @@ interface NavbarProps {
 export default function Navbar({ user }: NavbarProps) {
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { theme, setTheme } = useTheme()
 
   async function handleLogout() {
     const supabase = createClient()
@@ -22,20 +24,33 @@ export default function Navbar({ user }: NavbarProps) {
     router.refresh()
   }
 
+  function toggleTheme() {
+    setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
+
   return (
-    <nav className="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <nav className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
             <div className="bg-blue-600 p-1.5 rounded-lg">
               <TrendingUp className="h-5 w-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-slate-800">Finanças</span>
+            <span className="text-xl font-bold text-slate-800 dark:text-slate-100">Finanças da Carol</span>
           </div>
 
           {/* Desktop */}
           <div className="hidden sm:flex items-center gap-3">
-            <span className="text-sm text-slate-500 truncate max-w-[200px]">{user.email}</span>
+            <span className="text-sm text-slate-500 dark:text-slate-400 truncate max-w-[200px]">{user.email}</span>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label="Alternar tema"
+              className="text-slate-500 dark:text-slate-400"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </Button>
             <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2">
               <LogOut className="h-4 w-4" />
               Sair
@@ -44,7 +59,7 @@ export default function Navbar({ user }: NavbarProps) {
 
           {/* Mobile menu button */}
           <button
-            className="sm:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+            className="sm:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -53,8 +68,17 @@ export default function Navbar({ user }: NavbarProps) {
 
         {/* Mobile dropdown */}
         {menuOpen && (
-          <div className="sm:hidden border-t border-slate-100 py-3 space-y-2">
-            <p className="text-sm text-slate-500 px-1 truncate">{user.email}</p>
+          <div className="sm:hidden border-t border-slate-100 dark:border-slate-700 py-3 space-y-2">
+            <p className="text-sm text-slate-500 dark:text-slate-400 px-1 truncate">{user.email}</p>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleTheme}
+              className="w-full justify-start gap-2"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+            </Button>
             <Button
               variant="ghost"
               size="sm"

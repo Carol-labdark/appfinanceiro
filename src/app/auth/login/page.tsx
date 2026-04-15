@@ -17,7 +17,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.BaseSyntheticEvent) {
     e.preventDefault()
     setError('')
     setLoading(true)
@@ -42,7 +42,7 @@ export default function LoginPage() {
           <div className="bg-blue-600 p-2 rounded-xl">
             <TrendingUp className="h-6 w-6 text-white" />
           </div>
-          <span className="text-2xl font-bold text-slate-800">Finanças</span>
+          <span className="text-2xl font-bold text-slate-800">Finanças da Carol</span>
         </div>
 
         <Card className="shadow-lg border-0">
